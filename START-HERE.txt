@@ -1,0 +1,115 @@
+SLIME STEERS 0.8.2   /   Install. Calibrate. Drive.
+Private Windows x64 test build for VODKA with native ASI loading and SDL3
+Target hardware is an R9 with KS controls and separate USB SR-P pedals.
+
+UPGRADE
+1. Close the game, VODKA and all wheel control centers. Extract the entire
+   ZIP outside the game. Run Install.cmd. No Python or build step is needed.
+2. Check the detected folder or browse to your existing vodka-win64\mods.
+   Confirm and note the backup path beside mods. Setup offers a desktop
+   shortcut and starts the installed Slime Steers.exe.
+3. Confirm Calibration loaded and check your existing wheel bindings.
+   Keep your v0.8.0 settings. If calibration is missing, check the mods
+   folder and backup before using Calibration with the game closed.
+4. Check both Slime Steers.exe and SlimeSteers.asi show version 0.8.2
+   under Properties > Details. Keep the app visible on another screen.
+5. Launch VODKA as before. In the driver's seat with the game focused,
+   center the wheel and release both pedals for half a second. Press the
+   assigned toggle once and wait for Driving active. Or hold both pedals
+   about a quarter down for half a second and release for half a second.
+
+R9 + KS + SR-P STARTING POINT
+- Match Pit House physical to your actual base range (900 if unchanged).
+  Keep your saved travel (180 degrees in the Street screenshot), 0 ms
+  smoothing and the existing steering curve. Keep the pedal guard on.
+  Keep graphics, car, route and speed consistent. Leave frame generation
+  off and avoid other controller or keyboard steering during comparison.
+
+OVERVIEW WHILE DRIVING
+Blue shows calibrated physical position as a percentage of base range.
+Green shows the processed command. Orange shows its matching SDL readback.
+The scales differ with virtual travel and response shaping. Compare when
+they change direction and settle. Click History for 5x magnification.
+The chart can miss short events. Offline preview cannot measure timing.
+
+Wheel read to SDL stays visible at bottom right on Overview.
+WAITING gives the current reason. LIVE shows measured values. LAST keeps
+the previous complete window when GTA loses focus or driving pauses.
+Start the game and activate driving for at least two seconds before
+checking. If waiting persists, check mods\SlimeSteers.log for the
+0.8.2 standalone ASI startup entry and Timing us lines.
+
+The monitor updates about once per second during active driving.
+Avg, P95 and Peak are milliseconds from a completed DirectInput read to
+the first successful SDL submission for each delivered sample. P95 means
+95% took this long or less. This excludes motion before polling, driver
+delay, game processing and display lag. The latest sample wins, so some
+reads never reach SDL. Next poll max is the longest wait to check the
+previous write. Do not add it to submission time. Mismatch counts axis
+readbacks different from the paired request over all checks this window.
+See mods\SlimeSteers.log for Timing us and Cross entries. Divide us by
+1000 for ms. Lost counts discarded diagnostics. If needed enable Settings
+> Timing log, save and restart GTA for more detail. Turn it off afterward.
+
+SHORT TEST
+[ ] Confirm existing bindings, pedal endpoints, center and driving toggle.
+[ ] Alternate brisk left/right inputs. Then countersteer suddenly.
+[ ] Slowly cross zero by 1 degree each way. Watch for a jump or pause.
+[ ] Turn quickly to 25 degrees and hold for a second. Check whether the
+    sent command, SDL axis or only the on-screen steering keeps moving.
+    A car continuing to turn at a held angle is expected.
+[ ] Return quickly to zero and hold. Then make one slow gradual corner.
+[ ] Compare 2 ms Timer target with 1 ms only after a baseline run. Save
+    and restart GTA between runs. Leave event wake off. Repeat for 30 s
+    per run. Keep 2 ms if 1 ms brings stutters or no improvement.
+[ ] While parked, check focus loss and pedal guard. Save each log and a
+    brief clip of the wheel, Overview and game for comparison.
+
+CONTROLS
+- Click an action and press or move a wheel input. Release it first if
+  already held. An optional numbered dot associates that action with a
+  location on the KS diagram. A mapped row and dot light while held.
+  Dots are visual guides, not assumed hardware IDs. Scroll for more rows.
+- Click the current output below the list to cycle pad controls, or click
+  Keyboard and press a single supported key. Esc cancels. Choose Press
+  (85 ms), Hold or Toggle. Some exit and menu actions force Press.
+  A second assignment to the same input is blocked. Clear the old one
+  first. Reset action clears its input and restores its suggested output.
+  Restore defaults clears all assignments. Revert reloads saved settings.
+- Settings has eight profile slots. Pick a slot and type a short name.
+  Save profile stores the current bindings, steering and pedal tuning.
+  Load profile stages those settings. Save changes applies them. Calibration
+  stays on the rig. Save changes also keeps a SlimeSteers.ini.bak.
+- Park before changing settings. Save, return focus to GTA, center and
+  release both pedals. Bindings and tuning reload at neutral. Restart GTA
+  for guard, timer, logging or event changes. Re-arm if needed.
+- Pit House physical must match the actual wheelbase range. Virtual travel
+  controls how far you turn lock to lock in the game. A smaller value
+  needs less movement. Adjust Cross strength for direction changes only.
+  Micro width sets how quickly anti-deadzone ramps in with Micro center on.
+
+DRIVING AND LIMITS
+- Keep Pedal guard on. Toggle off before walking, menus or exiting with
+  another controller. Ctrl+Shift+J locks or unlocks wheel output with
+  default settings. F, Esc, P, Tab without Alt and F10 suspend driving.
+  Focus loss pauses output. Return to neutral before resuming. Re-arm
+  after unplugging. Guard off can forward controls on foot and in menus.
+- Assigned entry, phone, map, pause, menu and pad Y/Menu outputs may work
+  while disarmed. Entry, phone, map, pause and Y/Menu disarm driving.
+  Custom keyboard shortcuts depend on game focus and runtime input mode.
+- GTA Auto uses the existing shared brake/reverse input. Holding the brake
+  at a stop can reverse. Try a mapped handbrake at rest and release the
+  brake pedal. No gear selection, brake hold, live gear or seat detection.
+- No force feedback. The KS layout shows inputs received via the base.
+  See CHANGELOG.md for input limits and what was tested.
+
+RECOVERY
+Setup verifies the backup before removing moza_vi.asi. It copies the old
+moza_vi.ini and .cal under SlimeSteers names only if those are absent.
+Use only the new app after upgrading. Keep just one steering ASI in mods.
+To roll back, close everything, move SlimeSteers.asi, Slime Steers.exe,
+SlimeSteers.ini, SlimeSteers.cal, SlimeSteers-Previous.ini and profiles
+outside mods. Copy the contents of the matching Slime-Steers-backup folder back into mods.
+Leave other mods alone. Remove the desktop shortcut if no longer needed.
+For troubleshooting, check mods\SlimeSteers.log and record the runtime
+version, action, detected input ID and selected output.
