@@ -2,7 +2,10 @@
 
 # Slime Steers
 
-**Private test build · v0.8.2 · Windows x64 · VODKA**
+> [!WARNING]
+> **Experimental Beta — v0.8.2 · Windows x64 · VODKA**
+>
+> Steering precision near center, input responsiveness and hardware compatibility are still being refined. Testing so far covers one MOZA R9 setup with a KS wheel and SR-P pedals. Use offline only.
 
 Slime Steers lets you drive in GTA VI with a steering wheel and separate pedals. Set your steering travel, bind the controls you use most and see how your physical input becomes a virtual controller command.
 
@@ -40,7 +43,7 @@ Other devices, firmware combinations and runtimes are unverified. Please [report
 
 ## Installation
 
-Access is by invitation. Use the supplied **Windows x64 ZIP**. GitHub's automatic source archive requires a build first.
+Check [GitHub Releases](https://github.com/BinnarrZ27/SlimeSteers/releases) for a **Windows x64 ZIP**. If no installer is listed, [build from source](docs/BUILD.md) first and use the ZIP generated in `dist`. GitHub’s **Code → Download ZIP** contains source files and requires compilation.
 
 1. Close GTA VI, VODKA and both old and new Control Centers. Extract the entire package outside the game directory.
 2. Run **Install.cmd** and confirm the existing `vodka-win64\mods` folder. Browse if detection misses it. Check the target before approving the backup.
